@@ -1,0 +1,49 @@
+<app-main></app-main>
+<div style="padding: 20px; max-width: 400px;">
+  <h2>เพิ่มสินค้าใหม่ (ThaiShop)</h2>
+  <div style="padding: 20px;">
+  <h2>เพิ่มสินค้า (Reactive Forms)</h2>
+
+  <form [formGroup]="productForm">
+    
+    <div>
+      <label>ชื่อสินค้า:</label><br>
+      <input type="text" formControlName="name">
+    </div>
+
+    <div style="margin-top: 10px;">
+      <label>ราคา:</label><br>
+      <input type="number" formControlName="price">
+    </div>
+
+    <div style="margin-top: 10px;">
+      <label>รายละเอียด:</label><br>
+      <textarea formControlName="detail"></textarea>
+    </div>
+
+  </form>
+  <button (click)="addProduct()" 
+          style="background-color: #007bff; color: white; padding: 10px 20px; border: none; cursor: pointer;">
+    บันทึกข้อมูลเข้า Firestore
+  </button>
+
+ 
+  
+
+<div>   
+    <h2>รายการสินค้า (ThaiShop) จำนวน : {{items.length}} รายการ</h2>
+  @for( it of items; track it) {
+    <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+        <h3>ชื่อสินค้า : {{ it.name }}</h3>
+        <p>ราคา: ฿{{ it.price }}</p>
+        <img src="https://via.placeholder.com/150" alt="รูปสินค้า">
+        <div>
+            <button (click)="deleteProduct(it.id)" style="background-color: red; color: white; padding: 5px 10px; border: none; cursor: pointer;">
+                ลบสินค้า
+            </button>
+            
+        </div>
+        
+    </div>
+  }
+</div> 

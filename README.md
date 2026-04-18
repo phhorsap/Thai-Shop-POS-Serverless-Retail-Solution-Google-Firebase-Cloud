@@ -30,3 +30,4 @@ Firebase Integration: Implementing security rules and cloud configuration.
 # Deployment: Managing environment variables and secure API keys.
 
 📸 Screenshots
+- npm install firebase @angular/fire
